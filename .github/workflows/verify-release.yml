@@ -31,6 +31,7 @@ jobs:
           url=$(awk 'tolower($1) == "location:" {print $2}' /tmp/buy-response)
           rm -f /tmp/buy-response
           case "$status" in 30[12378]) ;; *) exit 1 ;; esac
+          CHECKOUT_URL="$url" node -e 'const u = new URL(process.env.CHECKOUT_URL); console.log("Redirect host", u.hostname, "standard Stripe path", u.pathname.startsWith("/c/pay/"))'
           case "$url" in
             https://checkout.stripe.com/c/pay/?*) echo 'Stripe checkout redirect confirmed' ;;
             *) echo 'Unexpected or missing checkout redirect' >&2; exit 1 ;;
