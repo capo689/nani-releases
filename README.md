@@ -2,7 +2,11 @@
 
 **Bookkeeping that stays on your computer.** Drop in your bank and card statements, invoices and receipts. Nani files them, asks you a few plain questions, and hands your CPA clean books at year end. Bring your own AI (Claude or ChatGPT) if you like: it can suggest changes, and nothing changes until you approve it.
 
-**$79 once** (no subscription), with 12 months of updates; after that your version keeps working for good. **$30 off for the first 100 buyers.** One key works on 2 computers. Without a key you can look around the sample books. [Buy a license](https://store.adamcagle.com/api/buy)
+**Public distribution for Mac and Windows.** This repository contains installers, sample books and release notes. Application source stays private.
+
+[Product and current license terms](https://naniaccounting.com/) · [Downloads](https://naniaccounting.com/downloads) · [Try sample books](#try-it-with-sample-books)
+
+For regular updates, use the installers below or the in-app updater. Match the version to the [public release](https://github.com/capo689/nani-releases/releases/latest) before installing a build from another channel.
 
 ## Download
 
@@ -32,7 +36,7 @@ Nani is signed by its developer, Adam Cagle, and checked by Apple.
 
 **Windows**
 1. Run the downloaded **Setup** file. Windows shows the publisher as Adam Cagle.
-2. Windows sometimes warns about new apps it hasn't seen many people download yet. If it shows "Windows protected your PC", click **More info**, then **Run anyway**.
+2. Check the publisher before installing. If the publisher is missing or unexpected, stop and contact support.
 
 ## Updates
 
@@ -40,7 +44,7 @@ To see which version you have, look at the bottom of Nani's sidebar (or on the s
 
 ## Your data
 
-Your company file lives on your computer, encrypted with your passphrase. Nani has no accounts and no servers, and doesn't collect anything. **Keep the recovery key Nani shows you when you create a company:** without your passphrase or that key, nobody can open your books, including us.
+Your company file lives on your computer, encrypted with your passphrase. Keep statements, license keys and recovery information out of public issues. **Keep the recovery key Nani shows you when you create a company:** without your passphrase or that key, nobody can open your books, including us.
 
 Set a backup folder in **Backup and security**: Nani keeps encrypted copies there every day it's open.
 
