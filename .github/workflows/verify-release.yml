@@ -26,7 +26,11 @@ jobs:
           set -euo pipefail
           curl -fsSL https://naniaccounting.com/ | grep -F 'store.naniaccounting.com/api/buy' > /dev/null
           # Only the redirect target is inspected. Never publish session URLs.
-          url=$(curl --silent --show-error --max-time 40 -o /dev/null -w '%{redirect_url}' https://store.naniaccounting.com/api/buy)
+          status=$(curl --silent --show-error --max-time 40 -D /tmp/buy-response -o /dev/null -w '%{http_code}' https://store.naniaccounting.com/api/buy)
+          echo "Store HTTP status: $status"
+          url=$(awk 'tolower($1) == "location:" {print $2}' /tmp/buy-response)
+          rm -f /tmp/buy-response
+          case "$status" in 30[12378]) ;; *) exit 1 ;; esac
           case "$url" in
             https://checkout.stripe.com/c/pay/?*) echo 'Stripe checkout redirect confirmed' ;;
             *) echo 'Unexpected or missing checkout redirect' >&2; exit 1 ;;
