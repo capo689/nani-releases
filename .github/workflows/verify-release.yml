@@ -1,0 +1,33 @@
+name: Release and checkout verification
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/verify-release.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare public downloads and updater
+        run: |
+          set -euo pipefail
+          curl -fsSL https://naniaccounting.com/downloads -o /tmp/downloads
+          curl -fsSL https://github.com/capo689/nani-releases/releases/latest/download/latest.json -o /tmp/updater
+          version=$(jq -er '.version' /tmp/updater)
+          echo "Updater version $version"
+          for platform in Mac-Apple-Silicon.dmg Mac-Intel.dmg Windows-Setup.exe; do
+            grep -Fq "Nani-Accounting-$version-$platform" /tmp/downloads
+          done
+      - name: Verify checkout destination without transmitting payment details
+        if: always()
+        run: |
+          set -euo pipefail
+          curl -fsSL https://naniaccounting.com/ | grep -F 'store.naniaccounting.com/api/buy' > /dev/null
+          # Only the redirect target is inspected. Never publish session URLs.
+          url=$(curl --silent --show-error --max-time 40 -o /dev/null -w '%{redirect_url}' https://store.naniaccounting.com/api/buy)
+          case "$url" in
+            https://checkout.stripe.com/c/pay/?*) echo 'Stripe checkout redirect confirmed' ;;
+            *) echo 'Unexpected or missing checkout redirect' >&2; exit 1 ;;
+          esac

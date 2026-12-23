@@ -1,6 +1,6 @@
 # Nani Accounting
 
-**Bookkeeping that stays on your computer.** Drop in your bank and card statements, invoices and receipts. Nani files them, asks you a few plain questions, and hands your CPA clean books at year end. Bring your own AI (Claude or ChatGPT) if you like: it can suggest changes, and nothing changes until you approve it.
+**Bookkeeping that stays on your computer.** Drop in your bank and card statements, invoices and receipts. Nani files them, asks you a few plain questions, and hands your CPA clean books at year end. Bring your own AI (Claude or ChatGPT) if you like: you can review suggestions individually or configure Autopilot for routine approvals. See [the release notes](CHANGELOG.md) for the distinction.
 
 **Public distribution for Mac and Windows.** This repository contains installers, sample books and release notes. Application source stays private.
 
